@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;600&display=swap');
+
+:root {
+  --bg:         #f8f9fa;
+  --surface:    #ffffff;
+  --surface2:   #f1f3f4;
+  --border:     #dadce0;
+  --border2:    #e8eaed;
+  --text:       #202124;
+  --text2:      #5f6368;
+  --text3:      #9aa0a6;
+  --accent:     #1a73e8;
+  --accent-h:   #1557b0;
+  --accent-bg:  #e8f0fe;
+  --danger:     #d93025;
+  --success:    #1e8e3e;
+  --warn:       #f29900;
+  --sidebar:    #ffffff;
+  --toolbar:    #ffffff;
+  --editor-bg:  #ffffff;
+  --shadow-sm:  0 1px 2px rgba(60,64,67,.15), 0 1px 3px 1px rgba(60,64,67,.10);
+  --shadow:     0 1px 3px rgba(60,64,67,.20), 0 4px 8px 3px rgba(60,64,67,.10);
+  --shadow-lg:  0 2px 6px rgba(60,64,67,.25), 0 8px 24px rgba(60,64,67,.15);
+  --radius:     8px;
+  --radius-lg:  12px;
+  --font:       'DM Sans', system-ui, sans-serif;
+  --font-mono:  'DM Mono', monospace;
+  --font-serif: 'Playfair Display', serif;
+  --transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border: none; border-radius: var(--radius);
+  font: 500 13px var(--font);
+  cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-h); box-shadow: var(--shadow-sm); }
+.btn-ghost { background: transparent; color: var(--text2); }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+.btn-danger { background: transparent; color: var(--danger); }
+.btn-danger:hover { background: #fce8e6; }
+.btn-icon { padding: 7px; border-radius: 50%; }
+
+/* ── Input ── */
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: 400 14px var(--font);
+  color: var(--text);
+  background: var(--surface);
+  transition: border var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font: 500 11px var(--font);
+}
+.badge-blue { background: var(--accent-bg); color: var(--accent); }
+.badge-green { background: #e6f4ea; color: var(--success); }
+
+/* ── Divider ── */
+hr { border: none; border-top: 1px solid var(--border2); }
+
+/* ── Animations ── */
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-in { animation: fadeIn 200ms ease forwards; }
+.spinner { animation: spin 0.8s linear infinite; }
+
+/* ── Tooltip ── */
+[data-tip] { position: relative; }
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--text); color: #fff;
+  font-size: 11px; padding: 4px 8px;
+  border-radius: 4px; white-space: nowrap;
+  pointer-events: none; z-index: 9999;
+}
+
+/* ── ProseMirror editor ── */
+.ProseMirror {
+  outline: none;
+  font: 400 16px/1.8 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 400px;
+}
+.ProseMirror h1 { font: 600 2rem var(--font-serif); margin: 1.5rem 0 .75rem; }
+.ProseMirror h2 { font: 600 1.5rem var(--font-serif); margin: 1.25rem 0 .6rem; }
+.ProseMirror h3 { font: 500 1.2rem var(--font); margin: 1rem 0 .5rem; }
+.ProseMirror p  { margin: 0 0 .75rem; }
+.ProseMirror ul, .ProseMirror ol { padding-left: 1.5rem; margin-bottom: .75rem; }
+.ProseMirror li { margin-bottom: .25rem; }
+.ProseMirror blockquote {
+  border-left: 3px solid var(--accent); padding-left: 1rem;
+  color: var(--text2); margin: 1rem 0; font-style: italic;
+}
+.ProseMirror code {
+  font: 400 14px var(--font-mono);
+  background: var(--surface2); padding: 2px 5px; border-radius: 4px;
+}
+.ProseMirror pre {
+  background: var(--surface2); padding: 1rem; border-radius: var(--radius);
+  overflow-x: auto; margin: 1rem 0;
+}
+.ProseMirror pre code { background: none; padding: 0; }
+.ProseMirror mark { background: #fff2cc; border-radius: 2px; padding: 0 2px; }
+.ProseMirror .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left; color: var(--text3); pointer-events: none; height: 0;
+}

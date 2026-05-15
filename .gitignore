@@ -1,0 +1,33 @@
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Python
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Data (never commit uploads or model weights)
+/mnt/
+deploy/images/
+deploy/weights/
+deploy/models/
+deploy/rpms/
+
+# Logs & DB
+*.log
+*.db
+*.db-wal
+*.db-shm
+
+# Reports
+rag_faithfulness_report.json
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store

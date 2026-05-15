@@ -1,0 +1,79 @@
+version: "3.9"
+
+services:
+
+  # ── Ollama — local LLM inference ─────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: loomin-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    networks:
+      - loomin-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── Backend — Python FastAPI ──────────────────────────────────────────────
+  backend:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    container_name: loomin-backend
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/mnt/uploads
+      - ../../deploy/models/embeddings:/models/embeddings:ro
+    environment:
+      - DEFAULT_MODEL=llama3
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+      - LOCAL_MODEL_DIR=/models/embeddings
+      - MAX_FILE_MB=50
+    ports:
+      - "8000:8000"
+    networks:
+      - loomin-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ── Frontend — React + Nginx ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    container_name: loomin-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    networks:
+      - loomin-net
+
+volumes:
+  ollama_data:
+    driver: local
+  uploads_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /mnt/uploads
+
+networks:
+  loomin-net:
+    driver: bridge
